@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Проверка глав (шаг 3). build/check [id ...] — без аргументов все главы со статусом draft и выше.
+Прошедшие главы со статусом draft переводятся в checked. Код выхода 1, если есть ошибки."""
+import json, pathlib, re, subprocess, sys
+from collections import Counter
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PANDOC = ROOT / 'build/tools/pandoc'
+FMT = 'gfm+yaml_metadata_block+footnotes'
+ORDER = ['todo', 'draft', 'checked', 'reviewed']
+
+
+def manifest():
+    lines = (ROOT / 'manifest.tsv').read_text().splitlines()
+    head = lines[0].split('\t')
+    return head, [dict(zip(head, l.split('\t'))) for l in lines[1:]]
+
+
+def ast(path):
+    return json.loads(subprocess.run([PANDOC, '-f', FMT, '-t', 'json', path],
+                                     capture_output=True, text=True, check=True).stdout)
+
+
+def blocks(bs, out):
+    """Сигнатура структуры: типы блоков в порядке обхода."""
+    for b in bs:
+        t, c = b['t'], b.get('c')
+        if t == 'Header':
+            out.append(f'H{c[0]}')
+        elif t in ('Para', 'Plain'):
+            out.append('P')
+        elif t == 'CodeBlock':
+            out.append('Code')
+        elif t in ('BulletList', 'OrderedList'):
+            for item in (c if t == 'BulletList' else c[1]):
+                out.append('Item'); blocks(item, out)
+        elif t == 'BlockQuote':
+            out.append('Quote'); blocks(c, out)
+        elif t == 'Table':
+            head, bodies = c[3], c[4]
+            rows = head[1] + [r for body in bodies for r in body[2] + body[3]]
+            out.append(f'Table{len(rows)}x{len(rows[0][1]) if rows else 0}')
+        elif t == 'Div':
+            blocks(c[1], out)
+        else:
+            out.append(t)
+    return out
+
+
+def walk(x, code, text, links):
+    """Собирает inline-код, блоки кода, ссылки и текст вне кода. Сноски (Note) пропускает."""
+    if isinstance(x, list):
+        for y in x: walk(y, code, text, links)
+    elif isinstance(x, dict):
+        t, c = x.get('t'), x.get('c')
+        if t == 'Note':
+            return
+        if t == 'Code':
+            code.append(c[1]); text.append(' ')
+        elif t == 'CodeBlock':
+            code.append(c[1])
+        elif t == 'Str':
+            text.append(c)
+        elif t in ('Space', 'SoftBreak', 'LineBreak'):
+            text.append(' ')
+        elif t == 'Link':
+            links.append(c[2][0])
+            walk(c[1], code, text, links)
+        elif t == 'Para' or t == 'Plain' or t == 'Header':
+            walk(c, code, text, links); text.append('\n')
+        else:
+            walk(c, code, text, links)
+
+
+def glossary():
+    """[(en_variants, ru, forbidden)] из всех таблиц glossary.md."""
+    rows = []
+    for line in (ROOT / 'glossary.md').read_text().splitlines():
+        cells = [c.strip() for c in line.strip().strip('|').split('|')]
+        if not line.startswith('| ') or len(cells) != 6 or cells[0] in ('EN', '---'):
+            continue
+        en = [re.sub(r'\(.*?\)', '', v).strip().lower() for v in re.split(r'[,/]', cells[0])]
+        forb = [f.strip().lower() for f in cells[2].split(',') if f.strip()]
+        rows.append(([e for e in en if e], cells[1].lower(), forb))
+    return rows
+
+
+def word(w):
+    return re.compile(r'(?<![\w-])' + re.escape(w) + r'(?![\w-])', re.I)
+
+
+def check(ch, skills, gloss):
+    errs = []
+    src = ROOT / 'src' / f"{ch['id']}-{ch['skill']}.md"
+    up = ROOT / 'upstream' / ch['upstream_path']
+    if not src.exists():
+        return [f'нет файла {src.relative_to(ROOT)}']
+    real = subprocess.run(['git', '-C', ROOT / 'upstream', 'rev-parse', f"HEAD:{ch['upstream_path']}"],
+                          capture_output=True, text=True).stdout.strip()
+    if real != ch['upstream_blob']:
+        errs.append(f"manifest: upstream_blob {ch['upstream_blob'][:8]} ≠ upstream {real[:8]}")
+    a, b = ast(up), ast(src)
+    meta = {k: v['c'][0]['c'] if v['t'] == 'MetaInlines' else v['c'] for k, v in b['meta'].items()}
+    if meta.get('upstream_blob') != ch['upstream_blob']:
+        errs.append(f"front matter: upstream_blob ≠ manifest")
+    sa, sb = blocks(a['blocks'], []), blocks(b['blocks'], [])
+    if sa != sb:
+        i = next((i for i, (x, y) in enumerate(zip(sa, sb)) if x != y), min(len(sa), len(sb)))
+        errs.append(f'блоки: {len(sa)} в оригинале, {len(sb)} в переводе; первое расхождение #{i}: '
+                    f'{sa[i:i+3]} ≠ {sb[i:i+3]}')
+    ca, ta, la = [], [], []
+    cb, tb, lb = [], [], []
+    walk(a['blocks'], ca, ta, la); walk(b['blocks'], cb, tb, lb)
+    if Counter(ca) != Counter(cb):
+        miss, extra = Counter(ca) - Counter(cb), Counter(cb) - Counter(ca)
+        errs.append(f'код: нет в переводе {list(miss)}; лишнее {list(extra)}')
+    for l in lb:
+        if l.startswith('#') and l[1:] not in skills:
+            errs.append(f'ссылка {l}: нет такой главы')
+        if 'aihero.dev' in l:
+            errs.append(f'ссылка {l}: должна быть #skill или убрана (style.md)')
+    text = ''.join(tb)
+    # английский в скобках при первом появлении разрешен; имена скиллов — тоже
+    bare = re.sub(r'\([^()]*\)', ' ', text)
+    bare = re.sub(r'«[^«»а-яА-Я]*»', ' ', bare)       # английская цитата, где важна формулировка
+    bare = re.sub(r'\bissue #\d+', ' ', bare, flags=re.I)  # ссылка на конкретный номер
+    for s in skills:
+        bare = word(s).sub(' ', bare)
+    for en, ru, forb in gloss:
+        for f in forb:
+            if word(f).search(text):
+                errs.append(f'запрещенный вариант «{f}» (термин {en[0]})')
+        if 'как есть' in ru:
+            continue
+        for e in en:
+            if e not in ru and not re.search(r'[a-z]', ru) and word(e).search(bare):
+                errs.append(f'непереведенный термин «{e}»')
+    return errs
+
+
+def main():
+    head, rows = manifest()
+    skills = {r['skill'] for r in rows}
+    gloss = glossary()
+    want = sys.argv[1:]
+    todo = [r for r in rows if r['upstream_path'] != '-' and
+            (r['id'] in want if want else ORDER.index(r['status']) >= 1)]
+    bad = 0
+    for ch in todo:
+        errs = check(ch, skills, gloss)
+        print(f"{ch['id']} {ch['skill']}: " + ('ok' if not errs else f'{len(errs)} ошибок'))
+        for e in errs:
+            print('   ', e)
+        bad += bool(errs)
+        if not errs and ch['status'] == 'draft':
+            ch['status'] = 'checked'
+    (ROOT / 'manifest.tsv').write_text('\n'.join(['\t'.join(head)] + ['\t'.join(r[h] for h in head) for r in rows]) + '\n')
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == '__main__':
+    main()

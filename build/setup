@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Ставит закрепленные версии pandoc и tectonic в build/tools/ (без root).
+set -euo pipefail
+PANDOC=3.14
+TECTONIC=0.17.0
+dir="$(cd "$(dirname "$0")" && pwd)/tools"
+mkdir -p "$dir"
+case "$(uname -m)" in
+  aarch64|arm64) pa=arm64; ta=aarch64 ;;
+  x86_64) pa=amd64; ta=x86_64 ;;
+  *) echo "unsupported arch" >&2; exit 1 ;;
+esac
+if [ ! -x "$dir/pandoc" ] || ! "$dir/pandoc" --version | grep -q "pandoc $PANDOC\$"; then
+  curl -fsSL "https://github.com/jgm/pandoc/releases/download/$PANDOC/pandoc-$PANDOC-linux-$pa.tar.gz" \
+    | tar -xz -C "$dir" --strip-components=2 "pandoc-$PANDOC/bin/pandoc"
+fi
+if [ ! -x "$dir/tectonic" ] || ! "$dir/tectonic" --version | grep -q "$TECTONIC"; then
+  curl -fsSL "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%40$TECTONIC/tectonic-$TECTONIC-$ta-unknown-linux-musl.tar.gz" \
+    | tar -xz -C "$dir" tectonic
+fi
+"$dir/pandoc" --version | head -1
+"$dir/tectonic" --version
