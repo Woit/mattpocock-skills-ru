@@ -1,6 +1,6 @@
 id	part	skill	upstream_path	upstream_blob	status
-00a	front	preface	-	-	todo
-00b	front	flow-map	-	-	todo
+00a	front	preface	-	-	checked
+00b	front	flow-map	-	-	checked
 01	I	setup-matt-pocock-skills	docs/engineering/setup-matt-pocock-skills.md	4b255af85948cad4caab93484a186b0ed05edf4c	checked
 02	I	ask-matt	docs/engineering/ask-matt.md	d5e2830bd75078dd91754a0f7f426541e7a3ced8	reviewed
 03	II	grill-with-docs	docs/engineering/grill-with-docs.md	9ba50958efc3928cde01662701c53b7935cdbb1e	checked
@@ -30,4 +30,5 @@ id	part	skill	upstream_path	upstream_blob	status
 27	VI	tdd	docs/engineering/tdd.md	6fd8a5c722c75de1207b30d66874e969b65b5a30	checked
 A1	app	triage-labels	docs/agents/triage-labels.md	6f223d54f1e1a07056ddf09972a0704c6256d913	checked
 A2	app	resolving-merge-conflicts	docs/engineering/resolving-merge-conflicts.md	4b277f95db47425b38a06c0f5b69c8e2a5795bfa	checked
-A3	app	glossary	-	-	todo
+A3	app	glossary	-	-	checked
+Z	app	index	-	-	checked

@@ -10,7 +10,8 @@ PARTS = {'I': 'Начало', 'II': 'Основной поток', 'III': 'Ше�
          'V': 'Продуктивность', 'VI': 'Справочные', 'app': 'Приложения'}
 FMT = 'gfm+yaml_metadata_block+footnotes'
 TITLES = {'00a': 'От переводчика', '00b': 'Карта потоков', 'A1': 'Метки триажа',
-          'A2': 'Архив: resolving-merge-conflicts', 'A3': 'Глоссарий RU ↔ EN'}
+          'A2': 'Архив: resolving-merge-conflicts', 'A3': 'Глоссарий RU ↔ EN',
+          'Z': 'Указатель скиллов'}
 
 GEOMETRY = {
     'a5': 'a5paper,inner=19mm,outer=14mm,top=17mm,bottom=20mm,bindingoffset=5mm,headsep=5mm',
@@ -30,6 +31,8 @@ PREAMBLE = r'''\documentclass[%(size)s,twoside,openright]{book}
 \usepackage{newunicodechar}
 \newunicodechar{→}{\ifmmode\rightarrow\else\ensuremath{\rightarrow}\fi}
 \newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \usepackage{fvextra}
 \DefineVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere,fontsize=\footnotesize}
 \usepackage{xurl}
@@ -81,15 +84,41 @@ def source():
     return dict(re.findall(r'^(\w+):\s+(\S+)', (ROOT / 'SOURCE').read_text(), re.M))
 
 
-def chapter(ch, path, skills):
+def glossary_md():
+    """A3: глоссарий в обе стороны, из glossary.md (термины «как есть» не переводятся — пропускаются)."""
+    rows = []
+    for line in (ROOT / 'glossary.md').read_text().splitlines():
+        c = [x.strip() for x in line.strip().strip('|').split('|')]
+        if line.startswith('| ') and len(c) == 6 and c[0] not in ('EN', '---') and 'как есть' not in c[1]:
+            rows.append((c[1], c[0]))
+    key = lambda s: re.sub(r'[^\w ]', '', s).lower()
+    t = lambda pairs, h: f'| {h} |\n| --- | --- |\n' + ''.join(f'| {a} | {b} |\n' for a, b in sorted(set(pairs), key=lambda p: key(p[0])))
+    return ('Термины, которые переведены одинаково во всей книге. Команды, пути, метки и названия продуктов '
+            'не переводятся и сюда не входят.\n\n## Русский → английский\n\n' + t(rows, 'RU | EN') +
+            '\n## Английский → русский\n\n' + t([(b, a) for a, b in rows], 'EN | RU'))
+
+
+def index_md(chs):
+    """Указатель скиллов и лицензия оригинала."""
+    skills = sorted(ch['skill'] for ch, _ in chs if ch['upstream_path'] != '-' and ch['id'] != 'A1')  # A1 — не скилл
+    lic = (ROOT / 'upstream' / 'LICENSE').read_text().strip()
+    return (''.join(f'- [`/{s}`](#{s})\n' for s in skills) +
+            '\n## Лицензия оригинала\n\n' + lic + '\n')
+
+
+def chapter(ch, path, skills, gen=None):
     title = TITLES.get(ch['id'], '/' + ch['skill'])
-    if not path.exists():  # заглушка, пока главы нет: держит каркас книги и ссылки «→ с. N»
+    if gen is None and not path.exists():  # заглушка, пока главы нет: держит каркас книги и ссылки «→ с. N»
         return head(ch, title) + '\\emph{Глава еще не переведена.}\n'
-    title = re.search(r'^title:\s*"?(.*?)"?\s*$', path.read_text(), re.M).group(1)
+    if gen is None:
+        title = re.search(r'^title:\s*"?(.*?)"?\s*$', path.read_text(), re.M).group(1)
     body = subprocess.run(
         [B / 'tools/pandoc', '-f', FMT, '-t', 'latex', '--top-level-division=chapter',
-         '--syntax-highlighting=none', '--lua-filter', B / 'book.lua', path],
-        capture_output=True, text=True, check=True, env={**os.environ, 'BOOK_SKILLS': ' '.join(skills)}).stdout
+         '--syntax-highlighting=none', '--lua-filter', B / 'book.lua'] + ([] if gen is not None else [path]),
+        input=gen, capture_output=True, text=True, check=True,
+        env={**os.environ, 'BOOK_SKILLS': ' '.join(skills)}).stdout
+    if ch['id'] == '00b':
+        body += (B / 'flowmap.tex').read_text()
     return head(ch, title) + body + '\n'
 
 
@@ -115,7 +144,8 @@ def build(size):
         if ch['part'] in PARTS and ch['part'] != part:
             part = ch['part']
             out.append(f"\\part{{{PARTS[part]}}}\n")
-        out.append(chapter(ch, p, skills))
+        gen = glossary_md() if ch['id'] == 'A3' else index_md(chs) if ch['id'] == 'Z' else None
+        out.append(chapter(ch, p, skills, gen))
     out.append('\\end{document}\n')
     TMP.mkdir(parents=True, exist_ok=True)
     tex = TMP / 'book.tex'

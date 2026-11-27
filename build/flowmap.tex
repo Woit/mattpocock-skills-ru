@@ -1,0 +1,83 @@
+% Карта потоков (глава 00b), по skills/engineering/ask-matt/SKILL.md. Разворот: одна картинка
+% шириной в две полосы, левая страница показывает x∈[0,1], правая — x∈[1,2] (единицы — \textwidth, \textheight).
+% Без цвета: сплошная стрелка — основной поток, пунктир — ответвление, точки — «опирается на».
+\newcommand{\sk}[1]{\texttt{/#1}\\[-1pt]{\scriptsize с.~\pageref{ch:#1}}}
+\newcommand{\flowmap}{%
+\tikzset{
+  s/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, inner sep=2.5pt, minimum width=0.3\textwidth, fill=white},
+  h/.style={font=\sffamily\bfseries\small, anchor=west},
+  n/.style={font=\sffamily\scriptsize, align=left, anchor=west, text width=0.42\textwidth},
+  q/.style={font=\sffamily\scriptsize\itshape, align=center},
+  f/.style={-{Stealth[length=2mm]}, thick},
+  b/.style={-{Stealth[length=2mm]}, dashed},
+  u/.style={-{Stealth[length=1.6mm]}, dotted, thick},
+}
+% ---------- левая страница: маршрутизатор и основной поток
+\node[s] (askmatt) at (0.5,0.96) {\sk{ask-matt}};
+\node[n, text width=0.9\textwidth] at (0.05,0.905) {маршрутизатор над всеми потоками: называет следующий шаг и останавливается};
+\node[h] at (0,0.85) {Основной поток: идея → поставка};
+\node[s] (gwd) at (0.3,0.79) {\sk{grill-with-docs}};
+\node[q] (q1) at (0.3,0.715) {можно все решить в разговоре?};
+\node[s] (ho1) at (0.8,0.79) {\sk{handoff}};
+\node[s] (proto) at (0.8,0.715) {\sk{prototype}};
+\node[s, minimum width=0.2\textwidth] (ho2) at (0.8,0.64) {\texttt{/handoff}\\[-1pt]{\scriptsize обратно}};
+\draw[b] (q1.east) -- node[q, above, pos=0.45] {нет} (ho1.west);
+\draw[b] (ho1) -- (proto); \draw[b] (proto) -- (ho2);
+\draw[b] (ho2.west) -| (0.42,0.745);
+\draw[f] (gwd) -- (q1);
+\node[q] (q2) at (0.3,0.62) {сборка на несколько сессий?};
+\draw[f] (q1) -- node[q, left] {да} (q2);
+\node[s] (spec) at (0.2,0.54) {\sk{to-spec}};
+\node[s] (tick) at (0.2,0.45) {\sk{to-tickets}};
+\node[s] (impl) at (0.2,0.355) {\sk{implement}\\[-1pt]{\scriptsize по тикету, \texttt{/clear} между}};
+\node[s] (ispec) at (0.72,0.355) {\sk{implement-spec}\\[-1pt]{\scriptsize весь граф задач}};
+\node[s, minimum width=0.22\textwidth] (impl2) at (0.72,0.54) {\texttt{/implement}\\[-1pt]{\scriptsize в том же окне}};
+\draw[f] (q2.south -| spec.north) -- node[q, left] {да} (spec.north);
+\draw[f] (q2.east) -| node[q, right, pos=0.75] {нет} (impl2.north);
+\draw[f] (spec) -- (tick);
+\draw[f] (tick) -- (impl);
+\draw[f] (tick) -| (ispec);
+\node[s] (tdd) at (0.2,0.245) {\sk{tdd}};
+\node[s] (cr) at (0.72,0.245) {\sk{code-review}};
+\draw[u] (impl) -- (tdd); \draw[u] (ispec) -- (cr);
+\draw[u] (impl.south east) -- (cr.north west); \draw[u] (ispec.south west) -- (tdd.north east);
+\draw[u] (impl2.east) -- ++(0.06,0) |- (cr.east);
+\node[s] (pr) at (0.72,0.15) {\sk{pr}};
+\node[n, text width=0.27\textwidth] at (0.28,0.15) {тело PR, когда работа уходит пул-реквестом};
+\draw[u] (cr) -- (pr);
+\node[s] (retro) at (0.2,0.05) {\sk{retro}};
+\draw[f] (tdd) -- node[q, left] {после сборки} (retro);
+\node[n, text width=0.5\textwidth] at (0.37,0.05) {уроки сборки — в окружение агента, а не в код};
+% ---------- правая страница: въезды, обслуживание, словарь, сами по себе
+\node[h] at (1.0,0.96) {Въезды};
+\node[s] (triage) at (1.2,0.895) {\sk{triage}};
+\node[n, text width=0.22\textwidth] at (1.37,0.895) {чужие сообщения\\→ \texttt{/implement}};
+\node[s] (diag) at (1.2,0.815) {\sk{diagnosing-bugs}};
+\node[n, text width=0.22\textwidth] at (1.37,0.815) {что-то сломалось\\→ \texttt{/retro}};
+\node[s] (wf) at (1.2,0.735) {\sk{wayfinder}};
+\node[n, text width=0.22\textwidth] at (1.37,0.735) {большая туманная затея\\→ \texttt{/to-spec}};
+\node[h] at (1.0,0.655) {Здоровье кодовой базы};
+\node[s] (ica) at (1.2,0.585) {\texttt{/improve-codebase-}\\[-1pt]\texttt{architecture}\\[-1pt]{\scriptsize с.~\pageref{ch:improve-codebase-architecture}}};
+\node[n, text width=0.22\textwidth] at (1.37,0.585) {находка — новая идея\\→ \texttt{/grill-with-docs}};
+\node[h] at (1.0,0.49) {Словарь внизу};
+\node[s] (dm) at (1.2,0.425) {\sk{domain-modeling}};
+\node[s] (cd) at (1.2,0.345) {\sk{codebase-design}};
+\node[n, text width=0.22\textwidth] at (1.37,0.385) {справочники, которые подключают другие скиллы};
+\node[h] at (1.0,0.265) {Предусловие};
+\node[s] (setup) at (1.2,0.19) {\texttt{/setup-matt-}\\[-1pt]\texttt{pocock-skills}\\[-1pt]{\scriptsize с.~\pageref{ch:setup-matt-pocock-skills}}};
+\node[n, text width=0.22\textwidth] at (1.37,0.19) {один раз, до первого инженерного потока};
+\node[n, text width=0.62\textwidth] at (1.0,0.07) {\textbf{Граница фазы} — порядок проверки: продолжить → \texttt{/clear} → \texttt{/handoff} → субагент → \texttt{/compact} (по умолчанию)};
+\node[h] at (1.66,0.96) {Сами по себе};
+\foreach \k/\y in {grill-me/0.895, grilling/0.82, prototype/0.745, research/0.67, to-questionnaire/0.595,
+                  wizard/0.52, wait-what/0.445, teach/0.37, writing-for-agents/0.295}
+  \node[s, minimum width=0.32\textwidth] at (1.84,\y) {\sk{\k}};
+}
+\newcommand{\flowpage}[1]{%
+  \clearpage\thispagestyle{empty}\noindent
+  \begin{tikzpicture}[x=\textwidth, y=0.96\textheight]
+    \clip (#1,-0.02) rectangle (#1+1,1); \flowmap
+  \end{tikzpicture}}
+% левая полоса — на четной странице
+\clearpage\ifodd\value{page}\hbox{}\thispagestyle{empty}\clearpage\fi
+\flowpage{0}
+\flowpage{1}
