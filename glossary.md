@@ -325,3 +325,196 @@
 | most-important-first | от важного к второстепенному |  |  | ok | 19 |
 | wizard | мастер | визард | как «мастер настройки» | ok | 15 |
 | stage | этап | стейдж |  | ok | 06 07 15 20 |
+
+## Добавлено при переводе (шаг 2)
+
+Принято главным агентом при переводе; утверждено человеком пакетом 2026-11-27, правки — по ходу чтения книги.
+
+| EN | RU | Не использовать | Примечание | Статус | Главы |
+| --- | --- | --- | --- | --- | --- |
+| interview (n., v.) | расспрос, расспрашивать | интервью | опрос занят под quiz | ok | |
+| paper trail | бумажный след |  |  | ok | |
+| orchestration layer | слой оркестрации |  |  | ok | |
+| greenfield build | разработка с нуля | сборка с нуля, гринфилд | build здесь — создание продукта, не компиляция | ok | |
+| single-context / multi-context | один контекст / многоконтекстный, для нескольких контекстов | мультиконтекстный | о раскладке `GLOSSARY.md` | ok | |
+| decision record | запись решений |  |  | ok | |
+| user story | пользовательская история | юзер-стори |  | ok | |
+| slug (имя скилла) | имя | слаг |  | ok | |
+| prompt-driven | управляемый промптом |  |  | ok | |
+| non-invokable | недоступный для вызова | невызываемый |  | ok | |
+| downstream / upstream (skill) | ниже / выше по цепочке |  | не путать с `upstream/` в этом репозитории | ok | |
+| remote (git) | удаленный репозиторий | ремоут | `git remote` в коде — как есть | ok | |
+| workflow | рабочий процесс | воркфлоу |  | ok | |
+| seed templates | исходные шаблоны | затравочные шаблоны |  | ok | |
+| mapping / identity table | сопоставление / таблица один к одному | маппинг, тождественная таблица |  | ok | |
+| opinionated | со своим взглядом на работу | опинионейтед | перевод по контексту фразы | ok | |
+| head of the main flow | начало основного потока |  |  | ok | |
+| seam check | проверка швов |  |  | ok | |
+| trace (агента) | журнал действий | трасса |  | ok | |
+| changelog | журнал изменений | ченджлог |  | ok | |
+| retired (skill) | выведен из набора |  |  | ok | |
+| working directory | рабочий каталог |  | cwd агента; не workspace | ok | |
+| typecheck | проверять типы, проверка типов | тайпчек |  | ok | |
+| test suite, full suite | набор тестов, полный набор тестов | сьют |  | ok | |
+| fixed point | фиксированная точка |  | для `git diff` | ok | |
+| checkout, working-tree changes | рабочая копия, изменения в рабочей копии |  | «рабочее дерево» занято под worktree | ok | |
+| staged, index (git) | в индексе, индекс | стейджд |  | ok | |
+| stash, ref, merge-base, fixup, amend (git) | как есть |  | термины git | ok | |
+| work item | запись в трекере | ворк-айтем |  | ok | |
+| field report | сообщение от пользователя | полевой отчет |  | ok | |
+| clarifying round | уточняющий раунд |  |  | ok | |
+| axis (ревью) | ось |  | имена осей в тексте — «Стандарты», «Спецификация» в кавычках | ok | |
+| hunk | фрагмент диффа | ханк |  | ok | |
+| judgement call | вопрос суждения |  |  | ok | |
+| scope creep | расползание рамок | скоуп-крип |  | ok | |
+| shadow (a skill) | перекрывать | затенять |  | ok | |
+| confirmation bias | предвзятость подтверждения |  |  | ok | |
+| frontmatter | front matter | фронтматтер |  | ok | |
+| breadth-first grill | грилинг в ширину |  |  | ok | |
+| decision exhaustion | усталость от решений |  |  | ok | |
+| side quest | побочная задача | побочный квест |  | ok | |
+| resolution comment | комментарий с решением |  |  | ok | |
+| epic | эпик |  |  | ok | |
+| waterfall trap | ловушка водопада |  |  | ok | |
+| prototypemaxxing / planmaxxing | «прототипы по максимуму» / «планы по максимуму» | прототипмаксинг |  | ok | |
+| mis-typed (ticket) | с неверным типом |  |  | ok | |
+| production code, product code | код продукта | продакшен-код |  | ok | |
+| build (n., v.) | сборка, собирать |  | создание продукта, как в «цепочке сборки»; greenfield build — «разработка с нуля» | ok | |
+| candidate fix | кандидат на исправление |  |  | ok | |
+| session logs | журналы сессий | логи сессий |  | ok | |
+| steering (n.) | управляющие инструкции | стиринг |  | ok | |
+| CI job | задание CI | джоб |  | ok | |
+| dry-run mode | пробный режим | драй-ран |  | ok | |
+| severity order | порядок по серьезности |  |  | ok | |
+| research ticket | исследовательский тикет |  |  | ok | |
+| charting session | сессия составления карты | сессия картирования |  | ok | |
+| stopping criterion | критерий остановки |  |  | ok | |
+| deep-research mode | режим глубокого исследования (deep research) |  |  | ok | |
+| allowlist | список разрешенных источников | аллоулист |  | ok | |
+| nesting bug | ошибка вложенности |  |  | ok | |
+| bisection, bisect | бисекция | бисект |  | ok | |
+| instrument, instrumentation | инструментировать код, инструментирование | инструментация |  | ok | |
+| flake (n.) | нестабильный сбой | флейк |  | ok | |
+| falsifiable | фальсифицируемая (гипотеза) |  |  | ok | |
+| probe (отладка) | зонд |  |  | ok | |
+| baseline (измерение) | базовый уровень, базовое измерение | бейзлайн | smell baseline — «базовый набор запахов» | ok | |
+| redaction | вымарывание секретов |  |  | ok | |
+| false positive | ложное срабатывание |  |  | ok | |
+| activation threshold | порог срабатывания |  |  | ok | |
+| survey (v., n.) | обследовать, обследование |  |  | ok | |
+| strength badge | оценка силы | плашка, бейдж | значок `Strong` / `Speculative` у кандидата | ok | |
+| card (кандидата) | карточка |  |  | ok | |
+| friction | трение |  |  | ok | |
+| upkeep, routine upkeep | обслуживание, текущее обслуживание |  |  | ok | |
+| legacy (code) | унаследованный код | легаси |  | ok | |
+| brownfield | существующий код (brownfield) | браунфилд |  | ok | |
+| Top recommendation | главная рекомендация (Top recommendation) |  | раздел отчета | ok | |
+| session driver | скилл, который ведет сессию | драйвер сессии |  | ok | |
+| hot spots | горячие точки |  |  | ok | |
+| shareable HTML file | HTML-файл, которым можно поделиться |  |  | ok | |
+| free-play buttons | кнопки свободной игры |  |  | ok | |
+| harden, hardening (прототипа) | укреплять | харденинг |  | ok | |
+| demo (n.) | демо | демка |  | ok | |
+| asset (на карте) | материал | ассет |  | ok | |
+| decision-rich snippet | фрагмент, насыщенный решениями |  |  | ok | |
+| domain expert | эксперт в предметной области | доменный эксперт |  | ok | |
+| PM | менеджер продукта | пиэм |  | ok | |
+| production app, production features | продукт, функции для продукта | продакшен |  | ok | |
+| grillable | поддается грилингу |  | пара к ungrillable | ok | |
+| entry point (скилл) | точка входа |  |  | ok | |
+| failure mode | типичный сбой | режим отказа |  | ok | |
+| build flow | поток сборки |  |  | ok | |
+| scope (v.), scoping | очерчивать рамки, определение рамок | скоупинг |  | ok | |
+| confirmation gate | шлюз подтверждения |  |  | ok | |
+| GitHub secret / GitHub variable | секрет GitHub / переменная GitHub |  |  | ok | |
+| ephemeral | временный | эфемерный |  | ok | |
+| cutover | переключение | катовер |  | ok | |
+| hidden entry | скрытый ввод |  |  | ok | |
+| scrollback | история терминала | скроллбэк |  | ok | |
+| orchestrator, orchestration | оркестратор, агент-оркестратор, сессия-оркестратор, оркестрация |  |  | ok | |
+| fast-forward (git) | как есть |  |  | ok | |
+| draft PR | черновой PR | драфт PR |  | ok | |
+| exploration notes | заметки разведки |  |  | ok | |
+| fix subagent | субагент для исправлений |  |  | ok | |
+| in-progress version | версия в разработке |  |  | ok | |
+| dispatcher | по смыслу, через «раздача» | диспетчер |  | ok | |
+| AFK runner | AFK-цикл | AFK-раннер |  | ok | |
+| request surface | канал запросов |  |  | ok | |
+| discovery (в `triage`) | обнаружение |  |  | ok | |
+| backlog | очередь задач | бэклог |  | ok | |
+| knowledge base | база знаний |  |  | ok | |
+| fork (репозитория), community fork | форк, форк сообщества |  | fork сессии — «ответвить» | ok | |
+| re-pitch | заново изложить, новое изложение |  |  | ok | |
+| verbosity, verbose | многословие, многословный |  |  | ok | |
+| shared language | общий язык |  | ubiquitous language — «единый язык» | ok | |
+| clipped fragments, terseness | рубленые обрывки, скупые обрывки |  |  | ok | |
+| ASD-STE100 Simplified Technical English | как есть |  | при первом появлении — «(упрощенный технический английский)» | ok | |
+| ingest phase | фаза извлечения |  |  | ok | |
+| answer stub | заготовка для ответа |  |  | ok | |
+| catch-all (question) | вопрос на все остальное |  |  | ok | |
+| house format | собственный формат |  |  | ok | |
+| ship, did not ship (о функции скилла) | войти в набор, не вошло в набор |  | о работе пользователя — «выпустить», «поставить» | ok | |
+| design (сущ., исчисляемое) | решение, вариант устройства | проект | «radically different designs» — «радикально разные решения» | ok | |
+| current directory | текущий каталог |  |  | ok | |
+| teaching workspace | учебная рабочая папка |  |  | ok | |
+| cheat-sheet | шпаргалка |  |  | ok | |
+| working memory | рабочая память |  |  | ok | |
+| stylesheet | таблица стилей |  |  | ok | |
+| Knowledge / Wisdom (разделы `RESOURCES.md`) | знания (Knowledge) / мудрость (Wisdom) |  |  | ok | |
+| assessment step, knowledge-assessment | шаг оценки уровня, оценка знаний |  |  | ok | |
+| exit criteria | критерии выхода |  |  | ok | |
+| pipeline | конвейер | пайплайн |  | ok | |
+| feature request | запрос на функцию | фича-реквест |  | ok | |
+| engineering flow | инженерный поток |  |  | ok | |
+| temp directory, temporary directory | временный каталог |  |  | ok | |
+| thread (разговора), live thread | нить разговора, живая нить | тред | тред на GitHub / в Slack — «обсуждение» | ok | |
+| standing context | постоянный контекст |  |  | ok | |
+| targeted compression | прицельное сжатие |  |  | ok | |
+| door call | оценка обратимости |  | см. one-way door / two-way door | ok | |
+| shaped diff | дифф, приведенный к нужной форме |  |  | ok | |
+| call tree, component tree, file tree | дерево вызовов, дерево компонентов, дерево файлов |  |  | ok | |
+| flagged rollout | выкатка за флагом |  |  | ok | |
+| preamble | вступление | преамбула |  | ok | |
+| disclosure line | строка-пометка |  | о том, что текст написан агентом | ok | |
+| local override | локальное переопределение | оверрайд |  | ok | |
+| review bot | бот ревью | ревью-бот |  | ok | |
+| wall of text | стена текста |  |  | ok | |
+| format reference | справочник формата |  |  | ok | |
+| lever (письма) | рычаг |  | leverage — «отдача» | ok | |
+| runtime prompt | промпт времени выполнения |  |  | ok | |
+| no-op test | тест на холостую строку |  |  | ok | |
+| failure mode vocabulary | словарь типичных сбоев |  |  | ok | |
+| eval | автоматическая оценка (eval) | эвал |  | ok | |
+| done-condition | условие готовности |  |  | ok | |
+| over-fitting | подгонка | оверфиттинг |  | ok | |
+| inline or disclose / point or push | встроить или вынести за указатель / сослаться или подать сразу |  |  | ok | |
+| bar, clear the bar | планка, проходить планку |  |  | ok | |
+| cross-reference | сверяться, сверка; (сущ., ссылка между файлами) перекрестная ссылка |  |  | ok | |
+| deprecated | объявлен устаревшим | задепрекейчен |  | ok | |
+| synonym control | контроль синонимов |  |  | ok | |
+| aggregate (DDD), layer ceremony | агрегат, церемонии вокруг слоев |  |  | ok | |
+| artifact | артефакт |  |  | ok | |
+| driver skill | скилл, который ведет сессию |  | как session driver | ok | |
+| stopping rule | правило остановки |  | stopping criterion — «критерий остановки» | ok | |
+| design it twice | «спроектируй дважды» (design it twice) |  |  | ok | |
+| in-process, local-substitutable, remote-but-owned, true-external | внутрипроцессные, с локальной заменой, удаленные, но свои, по-настоящему внешние |  | категории зависимостей; оригинал в скобках | ok | |
+| barrel files | реэкспортирующие файлы (barrel files) |  |  | ok | |
+| feature slices | срезы по функциям | фичевые слайсы |  | ok | |
+| connascence, module secrets | коннасценция (connascence), секреты модуля |  |  | ok | |
+| indirection | косвенность | индирекция |  | ok | |
+| extraction (кода) | выделение кода | экстракция |  | ok | |
+| in-memory fake | поддельная реализация в памяти |  |  | ok | |
+| beta-channel skill | скилл бета-канала |  |  | ok | |
+| maintainer | сопровождающий | мейнтейнер |  | ok | |
+| interview loop | цикл расспроса |  |  | ok | |
+| wrapper skill | скилл-обертка, обертка |  |  | ok | |
+| non-frontier model | не флагманская модель |  | frontier здесь — топовые модели, не «фронт» | ok | |
+| idea-to-ship flow | поток от идеи до поставки |  |  | ok | |
+| conflict markers | маркеры конфликтов |  |  | ok | |
+| mock (n., v.) | мок, подменять моками | мокать |  | ok | |
+| anti-pattern | антипаттерн |  |  | ok | |
+| test seam | тестовый шов |  |  | ok | |
+| tautological (test) | тавтологичный |  |  | ok | |
+| implementation-coupled | привязанный к реализации |  |  | ok | |
+| assertion, assert against | утверждение, проверка | ассерт |  | ok | |
+| trigger phrase | фраза-триггер |  |  | ok | |

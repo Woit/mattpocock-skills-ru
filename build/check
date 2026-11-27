@@ -55,6 +55,8 @@ def walk(x, code, text, links):
         t, c = x.get('t'), x.get('c')
         if t == 'Note':
             return
+        if t == 'Emph' and not re.search(r'[а-яА-Я]', json.dumps(c, ensure_ascii=False)):
+            text.append(' '); return  # английский курсив — цитируемый заголовок (style.md)
         if t == 'Code':
             code.append(c[1]); text.append(' ')
         elif t == 'CodeBlock':
@@ -100,6 +102,8 @@ def check(ch, skills, gloss):
     if real != ch['upstream_blob']:
         errs.append(f"manifest: upstream_blob {ch['upstream_blob'][:8]} ≠ upstream {real[:8]}")
     a, b = ast(up), ast(src)
+    if a['blocks'] and a['blocks'][0]['t'] == 'Header' and a['blocks'][0]['c'][0] == 1:
+        a['blocks'] = a['blocks'][1:]  # H1 оригинала ставит сборка из title (style.md)
     meta = {k: v['c'][0]['c'] if v['t'] == 'MetaInlines' else v['c'] for k, v in b['meta'].items()}
     if meta.get('upstream_blob') != ch['upstream_blob']:
         errs.append(f"front matter: upstream_blob ≠ manifest")
@@ -123,12 +127,21 @@ def check(ch, skills, gloss):
     # английский в скобках при первом появлении разрешен; имена скиллов — тоже
     bare = re.sub(r'\([^()]*\)', ' ', text)
     bare = re.sub(r'«[^«»а-яА-Я]*»', ' ', bare)       # английская цитата, где важна формулировка
+    bare = re.sub(r'„[^„“а-яА-Я]*“', ' ', bare)       # то же во внутренних кавычках
     bare = re.sub(r'\bissue #\d+', ' ', bare, flags=re.I)  # ссылка на конкретный номер
+    bare = re.sub(r'[\w/-]+\.(md|json|ya?ml|sh)\b', ' ', bare)  # имя файла без бэктиков (SKILL.md)
     for s in skills:
         bare = word(s).sub(' ', bare)
+    # запрещенный вариант запрещен как перевод своего термина: при блоках 1:1 ищем его
+    # только в блоках, где в оригинале стоит сам термин; иначе — по всему тексту
+    pa, pb = ''.join(ta).split('\n'), text.split('\n')
+    pairs = list(zip(pa, pb)) if len(pa) == len(pb) else [(''.join(ta), text)]
+    m = re.search(r'^allow:\s*"([^"]*)"', src.read_text(), re.M)
+    allow = {w.strip().lower() for w in (m.group(1) if m else '').split(',') if w.strip()}
     for en, ru, forb in gloss:
         for f in forb:
-            if word(f).search(text):
+            if f not in allow and any(word(f).search(re.sub(r'\([^()\n]*\)', ' ', b) if f.isascii() else b) and (len(pairs) == 1 or any(word(e).search(a) for e in en))
+                   for a, b in pairs):
                 errs.append(f'запрещенный вариант «{f}» (термин {en[0]})')
         if 'как есть' in ru:
             continue
