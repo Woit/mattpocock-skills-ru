@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="840" viewBox="0 0 960 840" role="img" aria-labelledby="title desc">
+  <title id="title">Как сделан перевод</title>
+  <desc id="desc">Оригинал mattpocock/skills закреплен на коммите. 0: глоссарий до перевода, утверждает человек. 1: пилот, глава 05, утверждает человек. 2: перевод, 28 субагентов, одна глава в чистом контексте; новые термины через glossary-proposals.md возвращаются в глоссарий. 3: механическая проверка build/check. 4: независимая сверка пяти глав. 5: сборка PDF, читает человек. Переиздание: diff версий, перевод только изменившихся блоков, затем шаги 3 и 5.</desc>
+  <defs>
+    <marker id="main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 Z" fill="#0969da"/>
+    </marker>
+    <marker id="side" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 Z" fill="#59636e"/>
+    </marker>
+  </defs>
+
+  <!-- opaque: GitHub may pick this variant for the other theme -->
+  <rect width="960" height="840" rx="12" fill="#ffffff"/>
+
+  <g font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" fill="#1f2328">
+
+    <!-- the pipeline -->
+    <g fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#main)">
+      <path d="M 480 66 L 480 94"/>
+      <path d="M 480 172 L 480 200"/>
+      <path d="M 480 278 L 480 306"/>
+      <path d="M 480 384 L 480 412"/>
+      <path d="M 480 490 L 480 518"/>
+      <path d="M 480 596 L 480 624"/>
+    </g>
+
+    <!-- new terms go back to the glossary; re-edition -->
+    <g fill="none" stroke="#59636e" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#side)">
+      <path d="M 712 346 L 840 346 L 840 268"/>
+      <path d="M 840 212 L 840 134 L 714 134"/>
+      <path d="M 290 787 L 338 787"/>
+      <path d="M 640 787 L 688 787"/>
+    </g>
+
+    <!-- source -->
+    <rect x="250" y="16" width="460" height="50" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="480" y="38" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="600">mattpocock/skills @ 6f7f783</text>
+    <text x="480" y="57" text-anchor="middle" font-size="12.5" fill="#59636e">docs/ · v1.3.2 · подмодуль, только чтение</text>
+
+    <!-- steps -->
+    <g fill="#f6f8fa" stroke="#d0d7de" stroke-width="1">
+      <rect x="250" y="96" width="460" height="76" rx="10"/>
+      <rect x="250" y="202" width="460" height="76" rx="10"/>
+      <rect x="250" y="308" width="460" height="76" rx="10"/>
+      <rect x="250" y="414" width="460" height="76" rx="10"/>
+      <rect x="250" y="520" width="460" height="76" rx="10"/>
+      <rect x="250" y="626" width="460" height="76" rx="10"/>
+    </g>
+    <g font-size="16" font-weight="600">
+      <text x="270" y="122">0 · Глоссарий до перевода</text>
+      <text x="270" y="228">1 · Пилот: глава 05</text>
+      <text x="270" y="334">2 · Перевод ×28</text>
+      <text x="270" y="440">3 · Механическая проверка</text>
+      <text x="270" y="546">4 · Независимая сверка ×5</text>
+      <text x="270" y="652">5 · Сборка</text>
+    </g>
+    <g font-size="12.5" fill="#59636e">
+      <text x="270" y="143">415 терминов: решение, запреты, где встречается</text>
+      <text x="270" y="249">главный агент переводит сам — образец голоса</text>
+      <text x="270" y="355">одна глава — один субагент в чистом контексте</text>
+      <text x="270" y="461">блоки по AST pandoc, код байт в байт, запреты, ссылки</text>
+      <text x="270" y="567">ревьюер не видел перевод: 37 замечаний, все внесены</text>
+      <text x="270" y="673">pandoc → LaTeX → tectonic: A5 и A4 одной командой</text>
+    </g>
+    <g font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12">
+      <text x="270" y="162">glossary.md</text>
+      <text x="270" y="268">style.md · src/05-to-tickets.md</text>
+      <text x="270" y="374">.claude/agents/chapter-translator.md</text>
+      <text x="270" y="480">build/check</text>
+      <text x="270" y="586">.claude/agents/translation-reviewer.md · review/</text>
+      <text x="270" y="692">build/book → book.pdf · book-a4.pdf</text>
+    </g>
+
+    <!-- where a human decides: shape, not colour -->
+    <g fill="#1f2328">
+      <path d="M 250 124 L 260 134 L 250 144 L 240 134 Z"/>
+      <path d="M 250 230 L 260 240 L 250 250 L 240 240 Z"/>
+      <path d="M 250 654 L 260 664 L 250 674 L 240 664 Z"/>
+    </g>
+    <g font-size="14" text-anchor="end">
+      <text x="230" y="130">утверждает</text>
+      <text x="230" y="148">человек</text>
+      <text x="230" y="236">утверждает</text>
+      <text x="230" y="254">человек</text>
+      <text x="230" y="660">читает</text>
+      <text x="230" y="678">человек</text>
+    </g>
+
+    <!-- proposals loop -->
+    <rect x="740" y="214" width="200" height="52" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+    <text x="840" y="236" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="600">glossary-proposals.md</text>
+    <text x="840" y="255" text-anchor="middle" font-size="12" fill="#59636e">новые термины</text>
+
+    <!-- re-edition -->
+    <text x="20" y="742" font-size="14" font-weight="600" fill="#59636e">Новая версия оригинала</text>
+    <g fill="#ffffff" stroke="#d0d7de" stroke-width="1" stroke-dasharray="4 3">
+      <rect x="20" y="760" width="270" height="56" rx="10"/>
+      <rect x="340" y="760" width="300" height="56" rx="10"/>
+      <rect x="690" y="760" width="250" height="56" rx="10"/>
+    </g>
+    <g font-size="14" font-weight="600" text-anchor="middle">
+      <text x="155" y="784">дифф двух версий</text>
+      <text x="490" y="784">только изменившиеся блоки</text>
+      <text x="815" y="784">шаги 3 и 5</text>
+    </g>
+    <g font-size="12" fill="#59636e" text-anchor="middle">
+      <text x="155" y="804" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace">git diff -- docs/</text>
+      <text x="490" y="804">chapter-translator, режим update</text>
+      <text x="815" y="804">проверка и сборка</text>
+    </g>
+  </g>
+</svg>
