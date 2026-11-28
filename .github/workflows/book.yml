@@ -1,0 +1,33 @@
+name: Книга
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with: { submodules: true }
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/Tectonic
+          key: tectonic-${{ hashFiles('build/setup', 'build/book') }}
+          restore-keys: tectonic-
+      - run: build/setup
+      - run: build/check
+      - run: build/book
+      - uses: actions/upload-artifact@v7
+        with: { name: book, path: out/*.pdf }
+      - if: startsWith(github.ref, 'refs/tags/')
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          v=$(awk '$1 == "version:" {print $2}' SOURCE)
+          c=$(awk '$1 == "commit:" {print substr($2, 1, 7)}' SOURCE)
+          gh release create "$GITHUB_REF_NAME" out/book.pdf out/book-a4.pdf --title "$GITHUB_REF_NAME" \
+            --notes "Перевод mattpocock/skills v$v (коммит $c). book.pdf — A5 для чтения и печати, book-a4.pdf — A4."
