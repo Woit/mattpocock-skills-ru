@@ -1,4 +1,4 @@
-# mp-skills-ru — инструкции для агента
+# mattpocock-skills-ru — инструкции для агента
 
 ## Цель
 
@@ -26,6 +26,7 @@ review/NN-<skill>.md   отчёты независимой сверки
 build/                 скрипты проверки и сборки
 out/book.pdf           результат
 .claude/agents/        chapter-translator, translation-reviewer
+.github/               CI (check → book → релиз на тег v*), картинки README
 ```
 
 ## Структура книги

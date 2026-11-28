@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="790" viewBox="0 0 960 790" role="img" aria-labelledby="title desc">
+  <title id="title">Основной поток: идея → поставка</title>
+  <desc id="desc">/grill-with-docs оттачивает идею расспросом. Если не все решается в разговоре, крюк через /handoff, /prototype и /handoff обратно. Если сборка на несколько сессий: /to-spec, /to-tickets, затем /implement по тикету или /implement-spec за один запуск; если нет — /implement в том же окне. В любом случае /tdd, /code-review, /pr, после сборки /retro.</desc>
+  <defs>
+    <marker id="main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 Z" fill="#0969da"/>
+    </marker>
+    <marker id="side" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 Z" fill="#59636e"/>
+    </marker>
+  </defs>
+
+  <!-- opaque: GitHub may pick this variant for the other theme -->
+  <rect width="960" height="790" rx="12" fill="#ffffff"/>
+
+  <g font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" fill="#1f2328">
+
+    <!-- main path -->
+    <g fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#main)">
+      <path d="M 420 82 L 420 127"/>
+      <path d="M 420 149 L 420 213"/>
+      <path d="M 420 239 L 420 288"/>
+      <path d="M 407 226 L 135 226 L 135 468"/>
+      <path d="M 420 348 L 420 378"/>
+      <path d="M 420 438 L 420 468"/>
+      <path d="M 545 409 L 790 409 L 790 468"/>
+      <path d="M 135 562 L 135 598"/>
+      <path d="M 255 629 L 293 629"/>
+      <path d="M 545 629 L 663 629"/>
+      <path d="M 420 658 L 420 710"/>
+    </g>
+    <!-- the three ways to build join one rail -->
+    <g fill="none" stroke="#0969da" stroke-width="2">
+      <path d="M 135 528 L 135 562 L 790 562 L 790 528"/>
+      <path d="M 420 528 L 420 562"/>
+    </g>
+
+    <!-- detour through a prototype -->
+    <g fill="none" stroke="#59636e" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#side)">
+      <path d="M 433 138 L 663 138"/>
+      <path d="M 790 166 L 790 194"/>
+      <path d="M 790 252 L 790 280"/>
+      <path d="M 915 310 L 940 310 L 940 53 L 547 53"/>
+    </g>
+
+    <!-- decisions -->
+    <g fill="#ffffff" stroke="#0969da" stroke-width="2">
+      <path d="M 420 128 L 430 138 L 420 148 L 410 138 Z"/>
+      <path d="M 420 216 L 430 226 L 420 236 L 410 226 Z"/>
+    </g>
+    <g font-size="14" font-style="italic">
+      <text x="402" y="143" text-anchor="end">можно все решить в разговоре?</text>
+      <text x="438" y="214">сборка на несколько сессий?</text>
+    </g>
+    <g font-size="13" fill="#59636e">
+      <text x="548" y="130" text-anchor="middle">нет</text>
+      <text x="270" y="218" text-anchor="middle">нет</text>
+      <text x="430" y="187">да</text>
+      <text x="430" y="270">да</text>
+      <text x="742" y="44" text-anchor="middle">выводы — обратно в исходный разговор</text>
+      <text x="605" y="554" text-anchor="middle">в любом случае</text>
+      <text x="430" y="690">после сборки</text>
+      <text x="605" y="621" text-anchor="middle">если PR</text>
+    </g>
+
+    <!-- nodes -->
+    <g fill="#f6f8fa" stroke="#d0d7de" stroke-width="1">
+      <rect x="295" y="24" width="250" height="58" rx="10"/>
+      <rect x="665" y="110" width="250" height="56" rx="10"/>
+      <rect x="665" y="196" width="250" height="56" rx="10"/>
+      <rect x="665" y="282" width="250" height="56" rx="10"/>
+      <rect x="295" y="290" width="250" height="58" rx="10"/>
+      <rect x="295" y="380" width="250" height="58" rx="10"/>
+      <rect x="15" y="470" width="240" height="58" rx="10"/>
+      <rect x="295" y="470" width="250" height="58" rx="10"/>
+      <rect x="665" y="470" width="250" height="58" rx="10"/>
+      <rect x="15" y="600" width="240" height="58" rx="10"/>
+      <rect x="295" y="600" width="250" height="58" rx="10"/>
+      <rect x="665" y="600" width="250" height="58" rx="10"/>
+      <rect x="295" y="712" width="250" height="58" rx="10"/>
+    </g>
+    <g font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="600" text-anchor="middle">
+      <text x="420" y="49">/grill-with-docs</text>
+      <text x="790" y="134">/handoff</text>
+      <text x="790" y="220">/prototype</text>
+      <text x="790" y="306">/handoff</text>
+      <text x="420" y="315">/to-spec</text>
+      <text x="420" y="405">/to-tickets</text>
+      <text x="135" y="495">/implement</text>
+      <text x="420" y="495">/implement</text>
+      <text x="790" y="495">/implement-spec</text>
+      <text x="135" y="625">/tdd</text>
+      <text x="420" y="625">/code-review</text>
+      <text x="790" y="625">/pr</text>
+      <text x="420" y="737">/retro</text>
+    </g>
+    <g font-size="12.5" fill="#59636e" text-anchor="middle">
+      <text x="420" y="69">оттачивает идею расспросом</text>
+      <text x="790" y="154">передача в чистую сессию</text>
+      <text x="790" y="240">отвечает кодом на один вопрос</text>
+      <text x="790" y="326">обратно: что выяснили</text>
+      <text x="420" y="335">разговор → спецификация</text>
+      <text x="420" y="425">тикеты с блокирующими связями</text>
+      <text x="135" y="515">здесь же, в том же окне</text>
+      <text x="420" y="515">по тикету, /clear между</text>
+      <text x="790" y="515">весь граф задач за один запуск</text>
+      <text x="135" y="645">по срезу: красный–зеленый</text>
+      <text x="420" y="645">ревью по двум осям</text>
+      <text x="790" y="645">тело PR</text>
+      <text x="420" y="757">уроки — в окружение, а не в код</text>
+    </g>
+    <!-- chapter in the book -->
+    <g font-size="11" fill="#59636e" text-anchor="end">
+      <text x="535" y="38">гл. 03</text>
+      <text x="905" y="123">гл. 18</text>
+      <text x="905" y="209">гл. 10</text>
+      <text x="905" y="295">гл. 18</text>
+      <text x="535" y="304">гл. 04</text>
+      <text x="535" y="394">гл. 05</text>
+      <text x="245" y="484">гл. 06</text>
+      <text x="535" y="484">гл. 06</text>
+      <text x="905" y="484">гл. 16</text>
+      <text x="245" y="614">гл. 27</text>
+      <text x="535" y="614">гл. 07</text>
+      <text x="905" y="614">гл. 23</text>
+      <text x="535" y="726">гл. 08</text>
+    </g>
+  </g>
+</svg>
