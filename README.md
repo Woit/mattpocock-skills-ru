@@ -6,7 +6,7 @@
 
 29 глав · 244 с. A5 · 415 терминов · оригинал v1.3.2
 
-**Скачать:** [book.pdf](https://github.com/Woit/mattpocock-skills-ru/releases/latest/download/book.pdf) — A5, для чтения и печати · [book-a4.pdf](https://github.com/Woit/mattpocock-skills-ru/releases/latest/download/book-a4.pdf) — A4
+**Скачать:** [book.pdf](https://github.com/Woit/mattpocock-skills-ru/releases/latest/download/book.pdf) — A5 · [book-a4.pdf](https://github.com/Woit/mattpocock-skills-ru/releases/latest/download/book-a4.pdf) — A4
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/images/main-flow-dark.svg">

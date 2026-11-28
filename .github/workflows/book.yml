@@ -30,4 +30,4 @@ jobs:
           v=$(awk '$1 == "version:" {print $2}' SOURCE)
           c=$(awk '$1 == "commit:" {print substr($2, 1, 7)}' SOURCE)
           gh release create "$GITHUB_REF_NAME" out/book.pdf out/book-a4.pdf --title "$GITHUB_REF_NAME" \
-            --notes "Перевод mattpocock/skills v$v (коммит $c). book.pdf — A5 для чтения и печати, book-a4.pdf — A4."
+            --notes "Перевод mattpocock/skills v$v (коммит $c). book.pdf — A5, book-a4.pdf — A4."
